@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Report an Item — MUJ Lost & Found</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="report">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">MUJ Lost & Found</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="browse.html">Browse</a>
+        <a href="dashboard.html">Dashboard</a>
+        <button id="bgToggle" class="bg-toggle" aria-pressed="false" title="Toggle background blur">Background</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container form-container">
+    <h2 class="page-title">Report an Item</h2>
+    <div class="card">
+      <form id="reportForm">
+        <div class="field">
+          <label>Report type</label>
+          <div class="inline-radios">
+            <label class="inline-radio"><input type="radio" name="type" value="lost" checked><span>Lost</span></label>
+            <label class="inline-radio"><input type="radio" name="type" value="found"><span>Found</span></label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="title">Title (e.g., Black iPhone, Blue Backpack)</label>
+            <input id="title" name="title" placeholder="Short title">
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+              <option>Electronics</option>
+              <option>Bags</option>
+              <option>Jewelry</option>
+              <option>Keys</option>
+              <option>Clothing</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="datetime">Date & time lost/found</label>
+            <input id="datetime" name="datetime" type="datetime-local">
+          </div>
+          <div class="field">
+            <label for="location">Location (building, area)</label>
+            <input id="location" name="location" placeholder="e.g., Block A courtyard">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="description">Detailed description</label>
+          <textarea id="description" name="description" placeholder="Brand, color, serials, identifying marks..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="photo">Photos (optional)</label>
+          <div id="dropArea" class="drop-area">
+            <input id="photo" name="photo" type="file" accept="image/*" multiple>
+            <div class="drop-hint">Drag & drop images here or click to browse</div>
+          </div>
+          <div id="previewWrap" class="file-preview"></div>
+        </div>
+
+        <div class="field">
+          <label for="contact">Contact info (optional)</label>
+          <input id="contact" name="contact" placeholder="Email or phone to reach you (optional)">
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:center">
+          <button class="btn primary" type="submit">Submit report</button>
+          <a class="btn ghost" href="browse.html">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <div id="toastWrap" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

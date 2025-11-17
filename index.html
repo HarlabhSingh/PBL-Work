@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MUJ Lost & Found — Home</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="index">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">MUJ Lost & Found</a>
+      <nav>
+        <a href="report.html">Report</a>
+        <a href="browse.html">Browse</a>
+        <a href="dashboard.html">Dashboard</a>
+        <button id="bgToggle" class="bg-toggle" aria-pressed="false" title="Toggle background blur">Background</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container hero">
+    <div class="hero-left">
+      <h1>Find it. Report it. Return it.</h1>
+      <div id="heroType" aria-hidden="true" style="margin-top:10px;color:rgba(11,23,36,0.8);font-weight:600"></div>
+      <p class="lead">A clean & friendly lost and found for MUJ — report lost or found items, browse listings, and manage your reports. Works offline (local demo) and is mobile-friendly.</p>
+
+      <div class="cta-row">
+        <a class="btn primary" href="report.html">Report an Item</a>
+        <a class="btn ghost" href="browse.html">
+          <img src="browse-icon.png" alt="Browse" style="width:24px;height:24px;vertical-align:middle;margin-right:7px;">
+        </a>
+      </div>
+
+      <section class="features">
+        <div class="feature">
+          <h3>Smart Reporting</h3>
+          <p>Attach images, pick categories, add locations and times — the form helps match items quickly.</p>
+        </div>
+        <div class="feature">
+          <h3>Powerful Search</h3>
+          <p>Search by keywords, filter by category, date, and location to find items fast.</p>
+        </div>
+        <div class="feature">
+          <h3>Privacy-aware</h3>
+          <p>Only share contact details when claiming an item. This demo stores data locally unless a server is added.</p>
+        </div>
+      </section>
+    </div>
+
+    <aside class="hero-right">
+      <div class="card quick-actions">
+        <h4>Quick Actions</h4>
+        <ul>
+          <li><a href="report.html?type=lost">Report Lost Item</a></li>
+          <li><a href="report.html?type=found">Report Found Item</a></li>
+          <li><a href="browse.html?filter=found">View Found Items</a></li>
+          <li><a href="browse.html?filter=lost">View Lost Items</a></li>
+        </ul>
+      </div>
+
+      <div class="card help">
+        <h4>How it works</h4>
+        <ol>
+          <li>Report lost/found items with details</li>
+          <li>Browse and search listings</li>
+          <li>Claim or contact the reporter to return the item</li>
+        </ol>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© MUJ Lost & Found — Demo • Built with accessibility & mobile in mind.</div>
+  </footer>
+
+  <div id="toastWrap" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

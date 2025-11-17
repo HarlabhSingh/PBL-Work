@@ -1,0 +1,258 @@
+/* MUJ Lost & Found — Lightweight UI kit */
+:root{
+  --bg:#f7f8fa;
+  --card:#fff;
+  --muted:#5a5a5a;
+  --accent:#ff7a18;
+  --accent-2:#ffb703;
+  --radius:14px;
+  --glass: rgba(255,255,255,0.85);
+  --max-width:1200px;
+  --shadow: 0 8px 32px rgba(16,24,40,0.10);
+}
+
+/* Full-page blurred gradient background layer (applies across all pages)
+   Uses the included campus image plus an orange/yellow gradient, heavily blurred
+   to provide a soft, colorful backdrop while keeping foreground content readable.
+*/
+body{position:relative;z-index:0}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  /* prefer the uploaded image (`image.png`) as primary, keep project images as fallbacks */
+  background-image: linear-gradient(120deg, rgba(255,122,24,0.28), rgba(255,183,3,0.20)), url('image.png'), url('IMG_2542.jpg'), url('1711800998909.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-blend-mode: overlay;
+  /* show the background image clearly (no blur) */
+  filter: none saturate(1.05);
+  transform: none;
+  opacity: 0.90; /* reduced by 10% to minimize background prominence */
+  z-index:-2;
+}
+
+/* subtle dark overlay above the background to improve foreground contrast */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background: linear-gradient(180deg, rgba(0,0,0,0.22), rgba(0,0,0,0.08));
+  z-index:-1;
+}
+
+/* Responsive adjustments for mobile/low-power devices */
+@media (max-width: 900px){
+  body::before{ filter: none saturate(1.03); transform: none; }
+}
+@media (max-width: 600px){
+  /* no blur on small screens for maximum clarity */
+  body::before{ filter: none saturate(1.02); transform: none; opacity:1; }
+}
+@media (max-width: 420px){
+  /* very small screens: keep image clear */
+  body::before{ filter: none saturate(1.0); transform: none; opacity:1; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  body::before{ transform: none; }
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+.site-header{background:var(--card);box-shadow:0 2px 12px rgba(0,0,0,0.07);padding:0;position:sticky;top:0;z-index:10}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 0;}
+.brand{font-weight:800;color:var(--accent);text-decoration:none;font-size:1.25rem;letter-spacing:0.5px;}
+nav a{color:var(--accent);margin-left:18px;text-decoration:none;font-weight:600;transition:color .18s}
+nav a:hover{color:var(--accent-2)}
+
+body{font-family:'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;color:#222;background:linear-gradient(180deg,var(--bg),#fff);-webkit-font-smoothing:antialiased;margin:0}
+.container{max-width:var(--max-width);margin:0 auto;padding:24px;background:var(--glass);border-radius:calc(var(--radius) + 4px);box-shadow:0 12px 40px rgba(16,24,40,0.08);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.6)}
+.site-header{background:var(--card);box-shadow:0 2px 12px rgba(0,0,0,0.07);padding:0;position:sticky;top:0;z-index:10}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 0;}
+.brand{font-weight:800;color:var(--accent);text-decoration:none;font-size:1.25rem;letter-spacing:0.5px;}
+nav a{color:var(--accent);margin-left:18px;text-decoration:none;font-weight:600;transition:color .18s}
+nav a:hover{color:var(--accent-2)}
+
+/* Background toggle button in header */
+.bg-toggle{margin-left:12px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:white;padding:6px 10px;border-radius:8px;font-weight:600;cursor:pointer}
+.bg-toggle[aria-pressed="true"]{background:rgba(255,255,255,0.18)}
+
+/* When user disables background, hide the ::before overlay entirely */
+body.bg-disabled::before{display:none !important;}
+.hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start;padding:48px 20px}
+.hero-left h1{font-size:2rem;margin:0 0 8px}
+.lead{color:var(--muted);margin:8px 0 18px}
+.cta-row .btn{margin-right:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;text-decoration:none;color:inherit;border:0;cursor:pointer;font-weight:600;font-size:1rem;box-shadow:0 2px 8px rgba(0,0,0,0.04);transition:box-shadow .18s,background .18s}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;box-shadow: 0 8px 24px rgba(255,122,24,0.13)}
+.btn.primary:hover{background:linear-gradient(90deg,var(--accent-2),var(--accent));}
+.btn.ghost{background:transparent;border:1px solid var(--accent);color:var(--accent);}
+.btn.ghost:hover{background:var(--accent-2);color:white;}
+.card{background:rgba(255,255,255,0.96);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:box-shadow .18s;backdrop-filter:blur(6px);border:1px solid rgba(16,24,40,0.03)}
+.card:hover{box-shadow:0 18px 44px rgba(16,24,40,0.14)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:32px}
+.feature{background:rgba(255,255,255,0.94);border:2px solid var(--accent);border-radius:var(--radius);padding:18px;box-shadow:0 4px 16px rgba(255,122,24,0.08);transition:box-shadow .18s}
+.feature:hover{box-shadow:0 8px 24px rgba(255,122,24,0.12)}
+.feature h3{margin:0 0 10px;font-size:1.08rem;color:var(--accent);font-weight:700}
+.feature p{color:var(--muted);font-size:0.95rem;line-height:1.5;margin:0}
+.hero-right .card{margin-bottom:16px}
+.site-footer{padding:22px 0;text-align:center;color:var(--muted);font-size:1rem;background:rgba(255,255,255,0.92);box-shadow:0 -2px 12px rgba(0,0,0,0.07);margin-top:40px;backdrop-filter:blur(6px);border-top:1px solid rgba(0,0,0,0.04)}
+.quick-actions ul{list-style:none;padding:0;margin:0}
+.quick-actions a{display:block;color:var(--accent);text-decoration:none;padding:6px 0}
+
+/* Forms & lists */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #ececec;background:transparent}
+textarea{min-height:100px}
+.field{margin-bottom:18px}
+.file-preview{display:flex;gap:8px;flex-wrap:wrap}
+.preview-img{width:90px;height:90px;object-fit:cover;border-radius:10px;border:1px solid #eee}
+/* Dragging preview visuals */
+.preview-img.dragging{opacity:0.5;transform:scale(0.98);}
+.preview-img.drag-over{outline:3px dashed rgba(11,23,36,0.12);transform:scale(1.02)}
+
+/* Inline radio layout for report type */
+.inline-radios{display:flex;gap:18px;align-items:center;margin-top:10px}
+.inline-radio{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.inline-radio input[type="radio"]{width:20px;height:20px;margin:0;padding:0;vertical-align:middle}
+.inline-radio span{font-weight:600}
+
+/* Browse grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.item-card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 8px 32px rgba(16,24,40,0.10);display:flex;flex-direction:column;transition:box-shadow .18s}
+.item-card:hover{box-shadow:0 16px 48px rgba(16,24,40,0.16)}
+.item-card img{width:100%;height:160px;object-fit:cover;border-radius:12px}
+.item-meta{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.badge{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:7px 12px;border-radius:999px;font-weight:700;font-size:0.92rem;box-shadow:0 2px 8px rgba(255,122,24,0.10)}
+.muted{color:var(--muted);font-size:1rem}
+.card-actions{display:flex;gap:12px;margin-top:14px}
+.small-btn{padding:8px 12px;border-radius:8px;border:1px solid var(--accent-2);background:var(--card);cursor:pointer;font-weight:600;color:var(--accent)}
+.small-btn:hover{background:var(--accent-2);color:white;}
+
+/* Responsive */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;}
+  .features{grid-template-columns:1fr}
+}
+
+/* Toasts */
+#toastWrap{position:fixed;right:18px;bottom:18px;z-index:999}
+.toast{background:#111;color:white;padding:10px 14px;border-radius:8px;margin-top:10px;transform:translateY(8px);opacity:0;transition:all .28s ease}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* Small form page tweaks */
+.form-container{max-width:900px;margin:28px auto}
+.page-title{margin:0 0 18px;font-size:1.5rem;font-weight:700;color:var(--accent)}
+
+/* modal */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.4);padding:16px}
+.modal .card{max-width:820px;width:100%}
+.modal-hidden{display:none}
+
+/* Dashboard list */
+.report-row{display:flex;align-items:center;gap:18px}
+.report-row img{width:64px;height:64px;object-fit:cover;border-radius:12px}
+.small-muted{color:var(--muted);font-size:0.85rem}
+
+/* Accessibility & professional polish overrides
+   Ensure text and UI surfaces remain readable over the background while
+   keeping the background clearly visible. These strengthen contrast,
+   improve form/control surfaces, and make headings stand out. */
+body{color:#0b1720}
+
+/* Headings: slightly heavier and with a delicate shadow for separation */
+h1,h2,h3{color:#071226;text-shadow:0 1px 0 rgba(255,255,255,0.6);line-height:1.06}
+h1{font-size:2.1rem}
+
+.lead{color:rgba(7,18,38,0.78);font-size:1.02rem}
+
+/* Inputs and selects: opaque surfaces for clear readability */
+input,select,textarea{background:rgba(255,255,255,0.98);border:1px solid rgba(12,20,30,0.06);color:#0b1720}
+input:focus,textarea:focus,select:focus{outline:none;box-shadow:0 6px 18px rgba(11,23,36,0.08);border-color:rgba(11,23,36,0.12)}
+
+/* Buttons: ensure sufficient contrast and clearer focus state */
+.btn.primary{box-shadow:0 10px 30px rgba(255,122,24,0.14);border:none}
+.btn.primary:focus,.btn.primary:active{transform:translateY(0);box-shadow:0 14px 36px rgba(255,122,24,0.16)}
+.btn.ghost{border:1px solid rgba(11,23,36,0.06);color:rgba(11,23,36,0.9)}
+
+/* Links inside cards and content */
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Make sure small text remains legible */
+.muted,.small-muted{color:rgba(11,23,36,0.6)}
+
+/* Hero tweaks: make hero text sit comfortably and remain readable */
+.hero-left{max-width:720px}
+.hero-left h1{color:#071226}
+
+/* Ensure toasts, modals have higher contrast */
+.toast{background:#0b1720;color:white}
+.modal{background:rgba(7,18,38,0.6)}
+
+/* Interactive enhancements */
+.animate-in{opacity:0;transform:translateY(10px) scale(.995);transition:opacity .45s cubic-bezier(.2,.9,.2,1),transform .45s cubic-bezier(.2,.9,.2,1)}
+.animate-in.show{opacity:1;transform:none}
+
+/* Lightbox viewer */
+.lightbox{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,10,18,0.8);z-index:10000;padding:24px}
+.lightbox img{max-width:90%;max-height:88%;border-radius:10px;box-shadow:0 18px 60px rgba(0,0,0,0.6)}
+.lightbox .close{position:absolute;right:24px;top:18px;background:rgba(255,255,255,0.08);border-radius:8px;padding:8px 10px;color:white;border:0;cursor:pointer}
+
+/* Animated lightbox: fade & scale */
+.lightbox{opacity:0;transform:scale(.98);transition:opacity .26s ease,transform .26s ease}
+.lightbox.show{opacity:1;transform:none}
+.lightbox.hide{opacity:0;transform:scale(.98)}
+
+/* Preview tile + drag handle */
+.preview-tile{display:inline-flex;align-items:center;gap:8px;padding:6px;border-radius:10px;background:rgba(255,255,255,0.96);border:1px solid rgba(0,0,0,0.04);margin:6px}
+.preview-tile .preview-img{width:86px;height:86px;border-radius:8px}
+.drag-handle{border:0;background:transparent;color:rgba(11,23,36,0.6);font-size:18px;padding:6px;cursor:grab}
+.preview-tile.dragging{opacity:0.5}
+.preview-tile.drag-over{outline:2px dashed rgba(11,23,36,0.12);transform:translateY(-4px)}
+
+/* Tooltip hint for drag handle (simple) */
+.drag-handle[title]:hover::after{content:attr(title);position:absolute;background:rgba(7,18,38,0.9);color:white;padding:6px 8px;border-radius:8px;font-size:12px;transform:translateY(-8px);white-space:nowrap}
+
+/* Spinner for submit */
+.spinner{width:18px;height:18px;border-radius:50%;border:3px solid rgba(255,255,255,0.25);border-top-color:white;animation:spin .8s linear infinite;display:inline-block;vertical-align:middle;margin-left:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Toast action button */
+.toast .action{background:transparent;border:0;color:#ffd482;margin-left:10px;font-weight:700;cursor:pointer}
+
+/* Hero typewriter */
+.typewriter{font-family:inherit;font-weight:600;color:var(--accent);display:inline-block}
+.typewriter .cursor{display:inline-block;width:10px;height:22px;background:var(--accent);margin-left:6px;border-radius:2px;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* Drop area for report form */
+.drop-area{position:relative;border:2px dashed rgba(0,0,0,0.06);padding:18px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.9))}
+.drop-area input[type="file"]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop-area.dragover{border-color:var(--accent);background:linear-gradient(180deg,rgba(255,250,240,0.95),rgba(255,255,255,1))}
+.drop-hint{color:var(--muted);font-weight:600}
+
+/* Filter chips */
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.94);border:1px solid rgba(0,0,0,0.06);box-shadow:0 6px 18px rgba(16,24,40,0.04);transition:transform .18s,opacity .18s}
+.chip .remove{background:transparent;border:0;color:var(--accent);font-weight:700;cursor:pointer}
+.chip.enter{opacity:0;transform:scale(.96)}
+.chip.enter.show{opacity:1;transform:scale(1)}
+.chip.leave{opacity:1}
+.chip.leave.removing{opacity:0;transform:scale(.96);transition:opacity .22s ease,transform .22s ease}
+
+/* Persistent shortcut help */
+.shortcut-help{position:fixed;left:18px;bottom:18px;background:rgba(11,23,36,0.9);color:white;padding:8px 12px;border-radius:10px;font-weight:700;font-size:0.94rem;box-shadow:0 8px 30px rgba(2,6,23,0.45);z-index:9999;display:flex;gap:10px;align-items:center}
+.shortcut-help button{background:transparent;border:0;color:rgba(255,255,255,0.9);cursor:pointer;font-weight:700;padding:6px;border-radius:6px}
+.shortcut-help .kbd{background:rgba(255,255,255,0.06);padding:6px 8px;border-radius:6px;font-weight:800}
+
+
+@media (max-width:900px){
+  .container{padding:18px}
+  h1{font-size:1.6rem}
+}
+

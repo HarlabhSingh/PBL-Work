@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Browse Items — MUJ Lost & Found</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="browse">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">MUJ Lost & Found</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="report.html">Report</a>
+        <a href="dashboard.html">Dashboard</a>
+        <button id="bgToggle" class="bg-toggle" aria-pressed="false" title="Toggle background blur">Background</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="page-title">Browse Reports</h2>
+    <div class="card" style="margin-bottom:14px">
+      <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+        <input id="q" placeholder="Search by keyword, location, description" style="flex:1;padding:10px;border-radius:8px;border:1px solid #eee">
+        <select id="filterCategory" style="padding:8px;border-radius:8px;border:1px solid #eee">
+          <option value="all">All categories</option>
+          <option>Electronics</option>
+          <option>Bags</option>
+          <option>Jewelry</option>
+          <option>Keys</option>
+          <option>Clothing</option>
+          <option>Other</option>
+        </select>
+        <select id="sortBy" style="padding:8px;border-radius:8px;border:1px solid #eee">
+          <option value="new">Newest</option>
+          <option value="old">Oldest</option>
+        </select>
+      </div>
+        <div id="filterChips" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"></div>
+    </div>
+
+    <div id="listWrap" class="grid"></div>
+
+    <div id="modal" class="modal modal-hidden" aria-hidden="true">
+      <div class="card">
+        <div id="modalBody"></div>
+        <div style="text-align:right;margin-top:12px"><button id="closeModal" class="small-btn">Close</button></div>
+      </div>
+    </div>
+
+  </main>
+
+  <div id="toastWrap" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
